@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barkot's Birthday Surprise ✨</title>
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glowBounce {
+    0% { transform: scale(1); text-shadow: 0 0 10px #00bfff; }
+    50% { transform: scale(1.3); text-shadow: 0 0 40px #33ddff; }
+    100% { transform: scale(1); text-shadow: 0 0 10px #00bfff; }
+  }
+
+  body {
+    background: #000000;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #00bfff;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    text-shadow: 0 0 15px #00bfff, 0 0 30px #33ddff;
+    margin-bottom: 10px;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  p {
+    color: #00dfff;
+    text-shadow: 0 0 10px #00bfff;
+  }
+
+  .cakes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    animation: fadeIn 2.5s ease forwards;
+  }
+
+  .cake {
+    width: 100px;
+    height: 100px;
+    background: url('https://cdn-icons-png.flaticon.com/512/1998/1998592.png') no-repeat center/contain;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 0 15px #00bfff);
+  }
+  .cake:hover {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 40px #33ddff);
+  }
+
+  #nameBox {
+    display: none;
+    margin-top: 30px;
+    animation: fadeIn 1.5s ease forwards;
+  }
+
+  #nameInput {
+    padding: 12px;
+    font-size: 1.2rem;
+    border: 2px solid #00bfff;
+    border-radius: 12px;
+    background: transparent;
+    color: #00ffff;
+    outline: none;
+    box-shadow: 0 0 15px #00bfff, inset 0 0 10px #0066ff;
+    text-align: center;
+    transition: box-shadow 0.4s ease;
+  }
+  #nameInput::placeholder { color: #33ddff; }
+  #nameInput:focus { box-shadow: 0 0 40px #33ddff, inset 0 0 15px #00bfff; }
+
+  #countdown {
+    display: none;
+    font-size: 80px;
+    margin-top: 30px;
+    color: #00ffff;
+    text-shadow: 0 0 20px #33ddff, 0 0 40px #00ffff;
+    animation: glowBounce 1s infinite;
+  }
+
+  #story {
+    display: none;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    background: rgba(0,0,30,0.6);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 40px;
+    box-shadow: 0 0 30px #00bfff, 0 0 60px #33ddff;
+    color: #00ffff;
+    text-shadow: 0 0 10px #33ddff, 0 0 20px #00bfff;
+    animation: fadeIn 2s ease forwards;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎂 Happy Birthday, Barkot 💖</h1>
+<p>Click all four cakes to unlock your surprise 🎁</p>
+
+<div class="cakes">
+  <div class="cake"></div>
+  <div class="cake"></div>
+  <div class="cake"></div>
+  <div class="cake"></div>
+</div>
+
+<div id="countdown"></div>
+
+<div id="nameBox">
+  <p>What’s your name, beautiful soul? 💙</p>
+  <input id="nameInput" type="text" placeholder="Enter your name here ✨" />
+</div>
+
+<div id="story"></div>
+
+<!-- Audio -->
+<audio id="voiceAudio" src="eyubereket.mp3"></audio>
+<audio id="bgMusic" src="eyu.m4a" loop></audio>
+<audio id="clickSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_6f3e829b7e.mp3"></audio>
+<audio id="countSound" src="https://cdn.pixabay.com/audio/2022/03/14/audio_5d6f1b3f92.mp3"></audio>
+
+<script>
+const cakes = document.querySelectorAll('.cake');
+const nameBox = document.getElementById('nameBox');
+const nameInput = document.getElementById('nameInput');
+const storyDiv = document.getElementById('story');
+const countdown = document.getElementById('countdown');
+const clickSound = document.getElementById('clickSound');
+const countSound = document.getElementById('countSound');
+const voiceAudio = document.getElementById('voiceAudio');
+const bgMusic = document.getElementById('bgMusic');
+let clicked = 0;
+
+// Countdown function
+function showCountdown(callback) {
+  let count = 3;
+  countdown.style.display = 'block';
+  countdown.textContent = count;
+  countSound.play();
+  const interval = setInterval(() => {
+    count--;
+    if(count > 0) {
+      countdown.textContent = count;
+      countSound.currentTime = 0;
+      countSound.play();
+    } else {
+      clearInterval(interval);
+      countdown.style.display = 'none';
+      callback();
+    }
+  }, 1000);
+}
+
+// Start story function
+function startStory() {
+  const name = nameInput.value || 'Barkot';
+  nameBox.style.display = 'none';
+  bgMusic.volume = 0.25;
+  bgMusic.play();
+  voiceAudio.play();
+
+  storyDiv.innerHTML = `
+  <h2>💖 The Story of ${name} & Eyu — A Journey of Smiles, Mistakes, and Second Chances 💖</h2>
+  <p>It all began back in Grade 7, a year that seemed ordinary — until she arrived.</p>
+  <p>Her name was ${name} 💫. She had just come from another school, and I first saw her standing with one of my closest friends, Afomiya 👭. At first, I didn’t think much — she looked calm, quiet, and new to everything. But something about her presence felt... warm ☀️. It wasn’t love at first sight — it was something softer, slower, something that would grow without me noticing 💗</p>
+  <p>We became friends quickly. She actually talked first — she always had this easy, friendly energy that made people feel comfortable 😄. Back then, everything was simple: laughing between classes 😂, joking about small things, sharing little secrets 🤫 like kids who thought they had all the time in the world.</p>
+  <p>But one day... I made a mistake — the kind that stays in your mind for years 💔. It started as a joke. Her friends said, “If you tell ${name} you love her, we’ll buy you two ertbes.” 🍓🍓 I thought it was harmless fun. So I said it — “I love you.” 💬 And for a moment, I saw it — that look in her eyes 👀 — pure happiness, surprise, and that little spark of something real ✨. But then... when I told her it was just a prank, she said nothing. No yelling. No laughing. Just silence 🕯️. And that silence hurt more than anything she could’ve said.</p>
+  <p>After that, everything changed. We didn’t talk for a whole year — not a single word 😔. She stopped looking at me, and I couldn’t blame her. Whenever I saw her, I wanted to say “I’m sorry” but my voice wouldn’t come out. Fear. Regret. Shame. Maybe all of them at once. Even talking to her friends felt wrong — like I didn’t deserve to say her name anymore 💭. But the truth is… I missed her. Every single day 💔</p>
+  <p>Then came Grade 8 — and fate decided to give me a second chance 🍀. We ended up in the same class again. At first, it felt awkward — we were both older, quieter, pretending the past never happened.</p>
+  <p>Then one random day, something changed — by accident 😅. She was roasting my friend Natty, and I couldn’t help but laugh 🤭. Her humor, her smile, that playful spark — it felt like old times again. I joined in, and before I knew it, we were laughing together like nothing ever happened 💬😂. No serious talk, no apology — just laughter. Maybe that was our way of forgiving each other without words 💞</p>
+  <p>Since then, we’ve never fought again 🙌. We talk about everything — school 📚, jokes 😆, and random life stuff. Sometimes we even roast each other just for fun 🔥. Her laugh makes me forget bad days 🌈. And when she talks peacefully, the world just… slows down ⏳</p>
+  <p>I don’t even know what this feeling is anymore — love, friendship, or something perfectly in between 💘. But I know it’s special. Because whenever she smiles, I smile too 😊. And when she laughs, the whole classroom feels brighter 🌞</p>
+  <p>Now, after all this time, I can finally say what I never had the courage to before… “I secretly like you, ${name}.” ❤️ Maybe she already knows. Maybe she doesn’t. But what matters most is that I do — and I’ve learned what it means to care about someone deeply 💭</p>
+  <p>We’ve been through silence, laughter, and everything in between 🌧️➡️🌤️. And if someone asked me what makes her special, I’d say — “It’s not just her beauty or her smile… it’s the peace she brings, even when she’s just being herself.” 🌹</p>
+  <p>So here’s to ${name} — The girl who made me laugh, made me regret, made me grow, and made me feel something real 💫. The girl whose smile still changes my whole day ☀️. And the girl who will always be part of the story I’ll never stop telling 🕊️</p>
+  <p>– From Eyu 💌</p>
+  `;
+  storyDiv.style.display = 'block';
+}
+
+// Cake click events
+cakes.forEach(cake => {
+  cake.addEventListener('click', () => {
+    cake.style.display = 'none';
+    clicked++;
+    clickSound.currentTime = 0;
+    clickSound.play();
+    if(clicked === 4) showCountdown(() => nameBox.style.display='block');
+  });
+});
+
+// Name input event
+nameInput.addEventListener('change', () => showCountdown(startStory));
+</script>
+
+</body>
+</html>
